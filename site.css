@@ -1115,6 +1115,7 @@ h2 {
   font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 0.98;
+  text-wrap: balance;
 }
 .doc-lede { max-width: 58ch; margin: 26px 0 0; color: var(--text-2); font-size: 16px; line-height: 1.7; }
 

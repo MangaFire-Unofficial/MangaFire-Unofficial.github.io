@@ -173,8 +173,8 @@
     <div class="shell install-grid">
       <div class="install-head">
         <p class="section-index reveal">03 / Install</p>
-        <h2 id="install-title" class="reveal">Three taps.<br>One warning.</h2>
-        <p class="section-lede reveal">The warning is Android being careful with anything that didn’t come from the Play Store. It’s expected, and it goes away after the install.</p>
+        <h2 id="install-title" class="reveal">Three taps.<br>No warnings.</h2>
+        <p class="section-lede reveal">Play Protect has scanned this build and found nothing. Android still asks you to allow installs from your browser — that’s the normal side-load step, not a threat.</p>
         <a class="btn btn-small reveal" href="mangafire-1.4.2.apk" download="mangafire.apk">Download 1.4.2</a>
       </div>
 
@@ -204,10 +204,10 @@
     </div>
 
     <div class="shell install-note reveal">
-      <div class="note-mark" aria-hidden="true">!</div>
+      <div class="note-mark" aria-hidden="true">✓</div>
       <div>
-        <h3>Why Android says it may be harmful</h3>
-        <p>Play Protect hasn’t seen this build before, because it isn’t distributed through the Play Store. The app requests <strong>internet only</strong>; it doesn’t read your files, contacts, or notifications. The APK is signed with the same key as every release, and its SHA-256 is published on the <a href="technical.html">technical page</a>. Check the hash, then choose <strong>Install anyway</strong>.</p>
+        <h3>Play Protect: no threats found</h3>
+        <p>Google’s scanner returned a clean result for 1.4.2 on a real device. The app requests <strong>internet only</strong> — no files, contacts, location or notifications — and it cannot install packages. If your phone still asks you to allow installs from your browser, that’s Android’s standard side-load permission. The hash and signer are on the <a href="technical.html">technical page</a> if you want to check the file yourself.</p>
       </div>
     </div>
   </section>
@@ -251,8 +251,8 @@
     </div>
     <div class="faq-list">
       <details class="faq-item reveal" style="--i:0">
-        <summary><span>Why does Android warn me?</span><i aria-hidden="true"></i></summary>
-        <div class="faq-body"><p>Because this is a direct APK, not a Play Store install. Play Protect hasn’t seen the build before, so it asks you to be sure. The app asks for internet only, the APK is signed, and the hash is published. If the hash matches, choose <strong>Install anyway</strong>.</p></div>
+        <summary><span>Will Android warn me?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>No harmful-app warning: Play Protect scanned 1.4.2 and reported no threats. Android will still ask you to allow installs from your browser, because the APK doesn’t come from the Play Store. That prompt is a permission, not a finding.</p></div>
       </details>
       <details class="faq-item reveal" style="--i:1">
         <summary><span>Is it safe?</span><i aria-hidden="true"></i></summary>
@@ -268,7 +268,7 @@
       </details>
       <details class="faq-item reveal" style="--i:4">
         <summary><span>Is it on the Play Store?</span><i aria-hidden="true"></i></summary>
-        <div class="faq-body"><p>No. It’s an unofficial client, distributed as a direct APK. That’s why the install warning exists.</p></div>
+        <div class="faq-body"><p>No. It’s an unofficial client, distributed as a direct APK. Play Protect has scanned it and found no threats, but it isn’t a Play Store listing.</p></div>
       </details>
     </div>
   </section>

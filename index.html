@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050607">
-<meta name="description" content="MangaFire 1.4.2 for Android: a single-site reader for mangafire.to. Full-screen reading, no account, internet-only permissions. 709 KiB, Android 7.0 and later.">
+<meta name="description" content="MangaFire 1.4.3 for Android: a single-site reader for mangafire.to. Full-screen reading, no account, internet-only permissions. 714 KiB, Android 7.0 and later.">
 <title>MangaFire for Android — without the browser</title>
 <link rel="canonical" href="https://mangafire-unofficial.github.io/">
 <meta property="og:type" content="website">
@@ -34,8 +34,8 @@
     </svg>
     <span>MangaFire</span>
   </a>
-  <a class="topbar-cta" href="mangafire-1.4.2.apk" download="mangafire.apk">
-    Download <span class="topbar-version">1.4.2</span>
+  <a class="topbar-cta" href="mangafire-1.4.3.apk" download="mangafire.apk">
+    Download <span class="topbar-version">1.4.3</span>
   </a>
 </header>
 
@@ -45,7 +45,7 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-grid shell">
       <div class="hero-copy">
-        <p class="eyebrow hero-in" style="--i:0"><span class="pulse"></span> Android · 1.4.2</p>
+        <p class="eyebrow hero-in" style="--i:0"><span class="pulse"></span> Android · 1.4.3</p>
         <h1 class="hero-title" id="hero-title">
           <span class="line"><span class="hero-in" style="--i:1">MangaFire,</span></span>
           <span class="line"><span class="hero-in" style="--i:2">without the <em>browser</em>.</span></span>
@@ -55,13 +55,13 @@
           account. It opens straight to the page.
         </p>
         <div class="hero-actions hero-in" style="--i:4">
-          <a class="btn" id="download" href="mangafire-1.4.2.apk" download="mangafire.apk">
+          <a class="btn" id="download" href="mangafire-1.4.3.apk" download="mangafire.apk">
             <span>Download for Android</span>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
           </a>
           <a class="quiet" href="#install">How to install</a>
         </div>
-        <p class="meta hero-in" style="--i:5">Version 1.4.2 · 709 KiB · Android 7.0 and later</p>
+        <p class="meta hero-in" style="--i:5">Version 1.4.3 · 714 KiB · Android 7.0 and later</p>
       </div>
 
       <div class="hero-art" aria-hidden="true">
@@ -163,7 +163,7 @@
       <article class="reason reveal" style="--i:2">
         <span class="reason-index">03</span>
         <h3>It tells you when there’s a new version.</h3>
-        <p>About checks the release file once every twelve hours. If there’s an update, it opens this page. Your browser downloads the APK; Android handles the install.</p>
+        <p>Once a day, the app reads a small release file. If there’s a newer build, it shows one short sheet with the version and the changes. One tap opens this page.</p>
       </article>
     </div>
   </section>
@@ -175,7 +175,7 @@
         <p class="section-index reveal">03 / Install</p>
         <h2 id="install-title" class="reveal">Three taps.<br>No warnings.</h2>
         <p class="section-lede reveal">Play Protect has scanned this build and found nothing. Android still asks you to allow installs from your browser — that’s the normal side-load step, not a threat.</p>
-        <a class="btn btn-small reveal" href="mangafire-1.4.2.apk" download="mangafire.apk">Download 1.4.2</a>
+        <a class="btn btn-small reveal" href="mangafire-1.4.3.apk" download="mangafire.apk">Download 1.4.3</a>
       </div>
 
       <ol class="steps">
@@ -207,7 +207,7 @@
       <div class="note-mark" aria-hidden="true">✓</div>
       <div>
         <h3>Play Protect: no threats found</h3>
-        <p>Google’s scanner returned a clean result for 1.4.2 on a real device. The app requests <strong>internet only</strong> — no files, contacts, location or notifications — and it cannot install packages. If your phone still asks you to allow installs from your browser, that’s Android’s standard side-load permission. The hash and signer are on the <a href="technical.html">technical page</a> if you want to check the file yourself.</p>
+        <p>Google’s scanner returned a clean result for the 1.4.2 build on a real device. 1.4.3 is signed with the same key and asks for <strong>internet only</strong> — no files, contacts, location or notifications — and it cannot install packages. If your phone asks you to allow installs from your browser, that’s Android’s standard side-load permission, not a finding. The hash and signer are on the <a href="technical.html">technical page</a> if you want to check the file yourself.</p>
       </div>
     </div>
   </section>
@@ -215,30 +215,17 @@
   <!-- 04 · Updates -->
   <section class="updates shell" aria-labelledby="updates-title">
     <div class="update-visual reveal" id="update-visual">
-      <div class="update-card">
-        <p class="update-card-label">About MangaFire</p>
-        <p class="update-card-version">1.4.2</p>
-        <div class="update-card-row">
-          <span>Updates</span>
-          <span class="update-card-state"><i></i> You’re on the latest version.</span>
-        </div>
-        <div class="update-card-row">
-          <span>Size</span>
-          <span>709 KiB</span>
-        </div>
-        <div class="update-card-row">
-          <span>Permissions</span>
-          <span>Internet only</span>
-        </div>
-      </div>
-      <p class="update-caption">The Updates row, in the app. No silent installs.</p>
+      <figure class="update-shot">
+        <img src="update-sheet.png" width="540" height="1200" alt="The update sheet in MangaFire: “Version 1.4.3 is available”, the release notes, an “Open download page” button and a “Later” link." loading="lazy" decoding="async">
+      </figure>
+      <p class="update-caption">The whole interruption. Once a day, at most.</p>
     </div>
 
     <div class="updates-copy">
       <p class="section-index reveal">04 / Updates</p>
-      <h2 id="updates-title" class="reveal">It tells you.<br>Android installs it.</h2>
-      <p class="reveal">The app checks the release file, shows the new version in About, and opens this page. Your browser downloads the APK. Android’s installer verifies the signature and replaces the old build.</p>
-      <p class="reveal">No background downloads. No silent installs. You see every step.</p>
+      <h2 id="updates-title" class="reveal">A daily check.<br>One quiet sheet.</h2>
+      <p class="reveal">Once every twenty-four hours the app reads the release file. If your build is behind, it says so in About — and shows this sheet, with the version number and what changed. Nothing pops up while you’re reading, and it won’t ask twice in a day.</p>
+      <p class="reveal">Tap through and your browser downloads the APK. Android’s installer verifies the signature and replaces the old build. No background downloads, no silent installs.</p>
       <a class="quiet reveal" href="technical.html">How the check works →</a>
     </div>
   </section>
@@ -252,7 +239,7 @@
     <div class="faq-list">
       <details class="faq-item reveal" style="--i:0">
         <summary><span>Will Android warn me?</span><i aria-hidden="true"></i></summary>
-        <div class="faq-body"><p>No harmful-app warning: Play Protect scanned 1.4.2 and reported no threats. Android will still ask you to allow installs from your browser, because the APK doesn’t come from the Play Store. That prompt is a permission, not a finding.</p></div>
+        <div class="faq-body"><p>Play Protect found no threats in the 1.4.2 build; 1.4.3 is the same package, signer and permission set. Android will still ask you to allow installs from your browser, because the APK doesn’t come from the Play Store. That prompt is a permission, not a finding.</p></div>
       </details>
       <details class="faq-item reveal" style="--i:1">
         <summary><span>Is it safe?</span><i aria-hidden="true"></i></summary>
@@ -269,6 +256,10 @@
       <details class="faq-item reveal" style="--i:4">
         <summary><span>Is it on the Play Store?</span><i aria-hidden="true"></i></summary>
         <div class="faq-body"><p>No. It’s an unofficial client, distributed as a direct APK. Play Protect has scanned it and found no threats, but it isn’t a Play Store listing.</p></div>
+      </details>
+      <details class="faq-item reveal" style="--i:5">
+        <summary><span>How often does it check?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>Once a day at most. If a newer version exists, the update sheet appears no more than once every twenty-four hours. About always shows the last check time and has a <strong>Check now</strong> button if you want the answer immediately.</p></div>
       </details>
     </div>
   </section>

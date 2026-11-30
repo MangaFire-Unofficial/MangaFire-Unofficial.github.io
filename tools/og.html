@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MangaFire — social card source</title>
+<!--
+  Source for og.png (1200×630). Render with:
+    node tools/render-og.mjs
+  The card is not part of the site's navigation; it exists so the social
+  preview can be rebuilt without redrawing it by hand.
+-->
+<style>
+  @font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk-600.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+
+  :root {
+    --ink: #050607;
+    --text: #e8edf2;
+    --text-2: #b9c2cc;
+    --muted: #8b97a3;
+    --accent: #10a3ea;
+    --ice: #7dd3fc;
+    --line: rgba(232, 237, 242, 0.12);
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --serif: "Instrument Serif", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    background: var(--ink); color: var(--text);
+    font-family: var(--display);
+    -webkit-font-smoothing: antialiased;
+  }
+  .card { position: relative; width: 100%; height: 100%; padding: 0 78px; }
+
+  .rail { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); opacity: .5; }
+  .rail.a { left: 120px; }
+  .rail.b { left: 300px; }
+
+  .glow {
+    position: absolute; right: -40px; top: 40px; width: 700px; height: 700px;
+    background: radial-gradient(circle at 55% 42%, rgba(16, 163, 234, .22), rgba(16, 163, 234, .05) 42%, transparent 62%);
+  }
+  .ring {
+    position: absolute; border: 1px solid rgba(125, 211, 252, .10); border-radius: 50%;
+  }
+  .ring.r1 { width: 520px; height: 520px; right: 60px; top: 55px; }
+  .ring.r2 { width: 360px; height: 360px; right: 140px; top: 135px; }
+
+  .flame { position: absolute; right: 150px; top: 168px; width: 240px; height: 240px; filter: drop-shadow(0 0 34px rgba(16, 163, 234, .42)); }
+
+  .brand { display: flex; align-items: center; gap: 10px; padding-top: 52px; font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+  .brand svg { width: 22px; height: 22px; }
+
+  .eyebrow {
+    margin-top: 60px; font-family: var(--mono); font-size: 12px; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  h1 { margin-top: 22px; font-size: 88px; font-weight: 600; line-height: .98; letter-spacing: -0.045em; }
+  h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+
+  .foot { position: absolute; left: 78px; right: 78px; bottom: 62px; }
+  .rule { height: 1px; background: var(--line); }
+  .meta {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .meta .k { color: var(--text-2); }
+  .tag { position: absolute; right: 78px; bottom: 150px; font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="glow"></div>
+  <div class="rail a"></div>
+  <div class="rail b"></div>
+  <div class="ring r1"></div>
+  <div class="ring r2"></div>
+
+  <svg class="flame" viewBox="18 18 72 72" aria-hidden="true">
+    <path fill="#10A3EA" d="M54,26 C50,37 40,46 40,60 C40,70 46,78 54,78 C62,78 68,70 68,60 C68,50 62,42 57,34 C57,43 54,48 50,51 C51,43 53,33 54,26 Z"/>
+    <path fill="#7DD3FC" d="M54,52 C50,58 47,62 47,67 C47,71 50,74 54,74 C58,74 61,71 61,67 C61,63 57,58 54,52 Z" opacity=".9"/>
+  </svg>
+
+  <div class="brand">
+    <svg viewBox="18 18 72 72" aria-hidden="true"><path fill="#10A3EA" d="M54,26 C50,37 40,46 40,60 C40,70 46,78 54,78 C62,78 68,70 68,60 C68,50 62,42 57,34 C57,43 54,48 50,51 C51,43 53,33 54,26 Z"/></svg>
+    <span>MangaFire</span>
+  </div>
+
+  <p class="eyebrow">Android · 1.4.3</p>
+  <h1>MangaFire,<br>without the <em>browser</em>.</h1>
+
+  <p class="tag">The whole browser, gone.</p>
+
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="meta">
+      <span class="k">mangafire-unofficial.github.io</span>
+      <span>714 KiB · Android 7.0+</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

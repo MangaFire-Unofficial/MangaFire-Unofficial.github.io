@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050607">
+<meta name="description" content="MangaFire 1.4.2 APK hash, signer certificate, permissions, and update manifest, for checking the download before installing.">
+<title>Technical details — MangaFire</title>
+<link rel="canonical" href="https://mangafire-unofficial.github.io/technical.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%23050607'/%3E%3Cpath fill='%2310A3EA' d='M54 26c-5 13-14 21-14 34 0 10 6 18 14 18s14-8 14-18c0-10-6-17-11-25 0 9-3 14-7 17 1-8 3-19 4-26z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar is-scrolled">
+  <a class="brand" href="./" aria-label="MangaFire home">
+    <svg class="brand-flame" viewBox="18 18 72 72" aria-hidden="true">
+      <path fill="#10A3EA" d="M54,26 C50,37 40,46 40,60 C40,70 46,78 54,78 C62,78 68,70 68,60 C68,50 62,42 57,34 C57,43 54,48 50,51 C51,43 53,33 54,26 Z"/>
+    </svg>
+    <span>MangaFire</span>
+  </a>
+  <a class="topbar-cta" href="mangafire-1.4.2.apk" download="mangafire.apk">
+    Download <span class="topbar-version">1.4.2</span>
+  </a>
+</header>
+
+<main class="doc shell">
+  <a class="back" href="./">← MangaFire</a>
+  <p class="section-index">Technical details</p>
+  <h1>Check the file<br>before you trust it.</h1>
+  <p class="doc-lede">
+    Everything here can be verified on your own machine. The app checks for new
+    versions, but it never downloads or installs a package: it opens the
+    download page and lets Android’s installer do the rest.
+  </p>
+
+  <dl class="facts">
+    <div class="fact"><dt>Version</dt><dd>1.4.2 (versionCode 6)</dd></div>
+    <div class="fact"><dt>Size</dt><dd>725,546 bytes (709 KiB)</dd></div>
+    <div class="fact"><dt>Package</dt><dd>com.harsha.mangafire</dd></div>
+    <div class="fact"><dt>Android</dt><dd>7.0 (API 24) and later · targets API 36</dd></div>
+    <div class="fact"><dt>Permissions</dt><dd>INTERNET only</dd></div>
+    <div class="fact"><dt>APK SHA-256</dt><dd>e7065e91f530b1e6c86088c643bd10ffdafd7990030179efc9f56e866bb89bba</dd></div>
+    <div class="fact"><dt>Signer</dt><dd>CN=Harsha_Jay, O=MangaFire Bootleg, C=NA, OU=Readers</dd></div>
+    <div class="fact"><dt>Signer SHA-256</dt><dd>1fc10c1960f574ffc428bb79281c083794be88dc381e0c9baa34109870dcbbf7</dd></div>
+    <div class="fact"><dt>Signatures</dt><dd>APK Signature Scheme v2 and v3. No v1.</dd></div>
+    <div class="fact"><dt>Manifest</dt><dd><a href="latest.properties">latest.properties</a></dd></div>
+  </dl>
+
+  <h2>Check the download</h2>
+  <p>On Linux or macOS, in the folder that holds the APK:</p>
+  <pre class="code">sha256sum mangafire.apk</pre>
+  <p>The output must match:</p>
+  <pre class="code">e7065e91f530b1e6c86088c643bd10ffdafd7990030179efc9f56e866bb89bba  mangafire.apk</pre>
+
+  <h2>Check the signer</h2>
+  <p>With the Android SDK build tools on your path:</p>
+  <pre class="code">apksigner verify --print-certs mangafire.apk</pre>
+  <p>
+    The certificate DN must be <code>CN=Harsha_Jay</code> and its SHA-256
+    digest must match the value above. Every release is signed with the same
+    key, so Android will refuse an update that carries a different one.
+  </p>
+
+  <h2>What the app checks</h2>
+  <p>
+    On a cold start, at most once every twelve hours, the app fetches the
+    manifest below over HTTPS, with redirects rejected. If its
+    <code>versionCode</code> is higher than the installed build, the About
+    sheet names the new version and offers a button that opens this site in
+    your browser. Nothing is downloaded in the background. Nothing is installed
+    by the app.
+  </p>
+  <p>
+    Android’s own package installer then verifies the signature against the
+    installed copy. That check is the real trust anchor, and it is why a
+    tampered APK cannot replace this one. The published hash is there if you
+    want to verify the file independently first.
+  </p>
+
+  <h2>Why Android warns you</h2>
+  <p>
+    Play Protect treats any app it has not seen before as unknown, especially
+    when it arrives outside the Play Store. This build requests
+    <strong>internet access only</strong>: no files, contacts, location,
+    notifications, or install permission. The warning is a reputation prompt,
+    not a finding. Check the hash, then choose <strong>Install anyway</strong>.
+  </p>
+</main>
+
+<section class="band">
+  <div class="shell">
+    <div class="band-head">
+      <h2>The manifest, as served</h2>
+      <span class="chip">latest.properties</span>
+    </div>
+    <pre class="manifest"><span class="k">versionCode</span>=6
+<span class="k">versionName</span>=1.4.2
+<span class="k">apkUrl</span>=https://mangafire-unofficial.github.io/mangafire-1.4.2.apk
+<span class="k">sha256</span>=e7065e91f530b1e6c86088c643bd10ffdafd7990030179efc9f56e866bb89bba
+<span class="k">size</span>=725546
+<span class="k">notes</span>=Update checks now open the download page. The app no longer downloads or installs packages; Android's installer handles the APK.</pre>
+    <p>
+      The manifest and the APK are served by GitHub Pages from the same host.
+      The manifest URL is pinned inside the app; the APK URL must be HTTPS on
+      that host, and redirects are rejected.
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="shell footer-top">
+    <div>
+      <p class="footer-mark">MangaFire</p>
+      <p class="footer-note">Unofficial. Not affiliated with mangafire.to.</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="./">Download</a>
+      <a href="https://github.com/MangaFire-Unofficial">GitHub</a>
+    </nav>
+    <p class="footer-fine">Built and signed by hand · Harsha_Jay · 2026</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

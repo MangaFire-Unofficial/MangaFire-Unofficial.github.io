@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The reveal classes only hide content when motion is scripted. -->
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050607">
+<meta name="description" content="MangaFire 1.4.2 for Android: a single-site reader for mangafire.to. Full-screen reading, no account, internet-only permissions. 709 KiB, Android 7.0 and later.">
+<title>MangaFire for Android — without the browser</title>
+<link rel="canonical" href="https://mangafire-unofficial.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MangaFire for Android">
+<meta property="og:description" content="A single-site reader for mangafire.to. Full screen, no tabs, no account.">
+<meta property="og:url" content="https://mangafire-unofficial.github.io/">
+<meta property="og:image" content="https://mangafire-unofficial.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%23050607'/%3E%3Cpath fill='%2310A3EA' d='M54 26c-5 13-14 21-14 34 0 10 6 18 14 18s14-8 14-18c0-10-6-17-11-25 0 9-3 14-7 17 1-8 3-19 4-26z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="./" aria-label="MangaFire home">
+    <svg class="brand-flame" viewBox="18 18 72 72" aria-hidden="true">
+      <path fill="#10A3EA" d="M54,26 C50,37 40,46 40,60 C40,70 46,78 54,78 C62,78 68,70 68,60 C68,50 62,42 57,34 C57,43 54,48 50,51 C51,43 53,33 54,26 Z"/>
+    </svg>
+    <span>MangaFire</span>
+  </a>
+  <a class="topbar-cta" href="mangafire-1.4.2.apk" download="mangafire.apk">
+    Download <span class="topbar-version">1.4.2</span>
+  </a>
+</header>
+
+<main id="main">
+
+  <!-- 00 · Overture -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid shell">
+      <div class="hero-copy">
+        <p class="eyebrow hero-in" style="--i:0"><span class="pulse"></span> Android · 1.4.2</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="line"><span class="hero-in" style="--i:1">MangaFire,</span></span>
+          <span class="line"><span class="hero-in" style="--i:2">without the <em>browser</em>.</span></span>
+        </h1>
+        <p class="lede hero-in" style="--i:3">
+          A single-site reader for mangafire.to. Full screen, no tabs, no
+          account. It opens straight to the page.
+        </p>
+        <div class="hero-actions hero-in" style="--i:4">
+          <a class="btn" id="download" href="mangafire-1.4.2.apk" download="mangafire.apk">
+            <span>Download for Android</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </a>
+          <a class="quiet" href="#install">How to install</a>
+        </div>
+        <p class="meta hero-in" style="--i:5">Version 1.4.2 · 709 KiB · Android 7.0 and later</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <div class="hero-rings"><i></i><i></i><i></i></div>
+        <svg class="flame" viewBox="18 18 72 72">
+          <path class="flame-outer" fill="#10A3EA" d="M54,26 C50,37 40,46 40,60 C40,70 46,78 54,78 C62,78 68,70 68,60 C68,50 62,42 57,34 C57,43 54,48 50,51 C51,43 53,33 54,26 Z"/>
+          <path class="flame-inner" fill="#7DD3FC" d="M54,52 C51,57 49,61 49,65 C49,69 51,72 54,72 C57,72 59,69 59,65 C59,61 57,56 54,52 Z"/>
+        </svg>
+        <p class="hero-caption">The whole browser, gone.</p>
+      </div>
+    </div>
+
+    <div class="hero-foot shell">
+      <p>Unofficial. Not affiliated with mangafire.to.</p>
+      <div class="hero-facts" aria-label="At a glance">
+        <span>Internet only</span>
+        <span>No account</span>
+        <span>No analytics</span>
+      </div>
+      <a class="scroll-cue" href="#difference"><i></i>Scroll</a>
+    </div>
+  </section>
+
+  <!-- 01 · The browser leaves -->
+  <section class="difference" id="difference" aria-labelledby="difference-title">
+    <div class="leave" id="leave">
+      <div class="leave-stage">
+        <div class="leave-head shell">
+          <p class="section-index">01 / The difference</p>
+          <h2 id="difference-title">The browser leaves.</h2>
+        </div>
+
+        <div class="browser" id="browser" aria-hidden="true">
+          <div class="browser-chrome">
+            <div class="browser-top">
+              <div class="traffic"><i></i><i></i><i></i></div>
+              <div class="browser-tabs">
+                <span class="browser-tab is-on">MangaFire</span>
+                <span class="browser-tab">New tab</span>
+              </div>
+              <span class="browser-plus">+</span>
+            </div>
+            <div class="browser-bar">
+              <span class="browser-arrow">←</span>
+              <span class="browser-arrow">→</span>
+              <span class="browser-arrow">↻</span>
+              <span class="browser-address"><i class="lock"></i>mangafire.to</span>
+              <span class="browser-menu">⋮</span>
+            </div>
+          </div>
+          <div class="browser-page">
+            <div class="fake-reader">
+              <div class="fake-meta">
+                <span class="fake-mark">MAN<em>GA</em>FIRE</span>
+                <span class="fake-chapter">Chapter 01</span>
+              </div>
+              <div class="fake-panels">
+                <span class="fake-panel fake-panel--a"></span>
+                <span class="fake-panel fake-panel--b"></span>
+                <span class="fake-panel fake-panel--c"></span>
+              </div>
+              <span class="fake-page">1 / 18</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="leave-captions" aria-live="polite">
+          <p class="is-active" data-at="0">Tabs. An address bar. Menus.</p>
+          <p data-at="0.34">None of that.</p>
+          <p data-at="0.68">Just the page, edge to edge.</p>
+        </div>
+
+        <div class="leave-rail" aria-hidden="true">
+          <i class="is-on"></i><i></i><i></i>
+          <span class="leave-rail-label">Scroll</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · What it does -->
+  <section class="reasons shell" aria-labelledby="reasons-title">
+    <div class="section-head reveal">
+      <p class="section-index">02 / What it does</p>
+      <h2 id="reasons-title">One job, done properly.</h2>
+    </div>
+    <div class="reason-list">
+      <article class="reason reveal" style="--i:0">
+        <span class="reason-index">01</span>
+        <h3>Full screen, actually full screen.</h3>
+        <p>The system bars hide until you swipe. No address bar, no tabs, no browser menus. The page gets the whole display, edge to edge.</p>
+      </article>
+      <article class="reason reveal" style="--i:1">
+        <span class="reason-index">02</span>
+        <h3>A reader, not a feed.</h3>
+        <p>One site, one job. No recommendations, no account, no notifications, no “continue reading” carousel. It opens to mangafire.to and stays there.</p>
+      </article>
+      <article class="reason reveal" style="--i:2">
+        <span class="reason-index">03</span>
+        <h3>It tells you when there’s a new version.</h3>
+        <p>About checks the release file once every twelve hours. If there’s an update, it opens this page. Your browser downloads the APK; Android handles the install.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 · Install -->
+  <section class="install" id="install" aria-labelledby="install-title">
+    <div class="shell install-grid">
+      <div class="install-head">
+        <p class="section-index reveal">03 / Install</p>
+        <h2 id="install-title" class="reveal">Three taps.<br>One warning.</h2>
+        <p class="section-lede reveal">The warning is Android being careful with anything that didn’t come from the Play Store. It’s expected, and it goes away after the install.</p>
+        <a class="btn btn-small reveal" href="mangafire-1.4.2.apk" download="mangafire.apk">Download 1.4.2</a>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal" style="--i:0">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Download</h3>
+            <p>Tap Download for Android. The APK lands in your Downloads folder.</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--i:1">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Allow once</h3>
+            <p>Open the file. Android asks to allow installs from your browser. Allow it for this file.</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--i:2">
+          <span class="step-num">3</span>
+          <div>
+            <h3>Confirm</h3>
+            <p>Android’s installer appears. Tap Install. The app opens when it’s done.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="shell install-note reveal">
+      <div class="note-mark" aria-hidden="true">!</div>
+      <div>
+        <h3>Why Android says it may be harmful</h3>
+        <p>Play Protect hasn’t seen this build before, because it isn’t distributed through the Play Store. The app requests <strong>internet only</strong>; it doesn’t read your files, contacts, or notifications. The APK is signed with the same key as every release, and its SHA-256 is published on the <a href="technical.html">technical page</a>. Check the hash, then choose <strong>Install anyway</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Updates -->
+  <section class="updates shell" aria-labelledby="updates-title">
+    <div class="update-visual reveal" id="update-visual">
+      <div class="update-card">
+        <p class="update-card-label">About MangaFire</p>
+        <p class="update-card-version">1.4.2</p>
+        <div class="update-card-row">
+          <span>Updates</span>
+          <span class="update-card-state"><i></i> You’re on the latest version.</span>
+        </div>
+        <div class="update-card-row">
+          <span>Size</span>
+          <span>709 KiB</span>
+        </div>
+        <div class="update-card-row">
+          <span>Permissions</span>
+          <span>Internet only</span>
+        </div>
+      </div>
+      <p class="update-caption">The Updates row, in the app. No silent installs.</p>
+    </div>
+
+    <div class="updates-copy">
+      <p class="section-index reveal">04 / Updates</p>
+      <h2 id="updates-title" class="reveal">It tells you.<br>Android installs it.</h2>
+      <p class="reveal">The app checks the release file, shows the new version in About, and opens this page. Your browser downloads the APK. Android’s installer verifies the signature and replaces the old build.</p>
+      <p class="reveal">No background downloads. No silent installs. You see every step.</p>
+      <a class="quiet reveal" href="technical.html">How the check works →</a>
+    </div>
+  </section>
+
+  <!-- 05 · Questions -->
+  <section class="faq shell" aria-labelledby="faq-title">
+    <div class="section-head reveal">
+      <p class="section-index">05 / Questions</p>
+      <h2 id="faq-title">The short answers.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal" style="--i:0">
+        <summary><span>Why does Android warn me?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>Because this is a direct APK, not a Play Store install. Play Protect hasn’t seen the build before, so it asks you to be sure. The app asks for internet only, the APK is signed, and the hash is published. If the hash matches, choose <strong>Install anyway</strong>.</p></div>
+      </details>
+      <details class="faq-item reveal" style="--i:1">
+        <summary><span>Is it safe?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>Every release is signed with the same private key. Android refuses an update signed by a different key, so no other build can replace this one. The certificate and the APK hash are on the <a href="technical.html">technical page</a>.</p></div>
+      </details>
+      <details class="faq-item reveal" style="--i:2">
+        <summary><span>Will I have to reinstall for every update?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>No. About checks for a new version and opens the download page. Android installs the new APK over the old one, keeping your session.</p></div>
+      </details>
+      <details class="faq-item reveal" style="--i:3">
+        <summary><span>What does it collect?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>Nothing. No account, no analytics, no notifications. The app talks to mangafire.to when you read, and to GitHub when it checks for an update. That’s the whole list.</p></div>
+      </details>
+      <details class="faq-item reveal" style="--i:4">
+        <summary><span>Is it on the Play Store?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-body"><p>No. It’s an unofficial client, distributed as a direct APK. That’s why the install warning exists.</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer-top">
+    <div>
+      <p class="footer-mark">MangaFire</p>
+      <p class="footer-note">Unofficial. Not affiliated with mangafire.to.</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a href="technical.html">Technical details</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/MangaFire-Unofficial">GitHub</a>
+    </nav>
+    <p class="footer-fine">Built and signed by hand · Harsha_Jay · 2026</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">MangaFire</div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

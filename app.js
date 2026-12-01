@@ -105,6 +105,68 @@
 
   if (reduce && viewButtons.length) setView("app");
 
+  /* The install QR reads as a popover: a click anywhere else, or Escape,
+   * closes it and puts focus back on its summary. */
+  const scan = document.querySelector(".scan");
+  if (scan) {
+    const summary = scan.querySelector("summary");
+    document.addEventListener("click", (event) => {
+      if (scan.open && !scan.contains(event.target)) scan.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !scan.open) return;
+      scan.open = false;
+      if (summary) summary.focus();
+    });
+  }
+
+  /* Hash copy buttons on the technical page. The visible label and the
+   * accessible name both change to "Copied" for 1.5 s, and a live region
+   * announces it for anyone who is not looking at the button. */
+  const status = document.getElementById("copy-status");
+  Array.from(document.querySelectorAll(".copy")).forEach((button) => {
+    const base = button.getAttribute("aria-label") || "Copy";
+    const name = button.dataset.name || "Value";
+    let timer = 0;
+
+    function reset() {
+      button.textContent = "Copy";
+      button.setAttribute("aria-label", base);
+      delete button.dataset.copied;
+    }
+
+    button.addEventListener("click", async () => {
+      const text = button.dataset.copy || "";
+      let copied = true;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "-1000px";
+        document.body.appendChild(area);
+        area.select();
+        try { copied = document.execCommand("copy"); } catch { copied = false; }
+        area.remove();
+      }
+      window.clearTimeout(timer);
+      if (!copied) {
+        button.textContent = "Failed";
+        button.setAttribute("aria-label", `${name} could not be copied`);
+        if (status) status.textContent = `${name} could not be copied`;
+        timer = window.setTimeout(reset, 1500);
+        return;
+      }
+      button.textContent = "Copied";
+      button.setAttribute("aria-label", `${name} copied`);
+      button.dataset.copied = "true";
+      if (status) status.textContent = `${name} copied to the clipboard`;
+      timer = window.setTimeout(reset, 1500);
+    });
+  });
+
   /* Gesture recordings: only load and play near the viewport, and honour
    * reduced motion. A rejected play (data saver, policy) leaves the poster. */
   const videos = Array.from(document.querySelectorAll(".gesture-video"));

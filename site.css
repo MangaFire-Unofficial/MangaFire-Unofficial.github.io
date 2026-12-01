@@ -197,6 +197,28 @@ button, summary { font: inherit; }
 .topbar-cta:hover { border-color: var(--accent); color: var(--accent); }
 .topbar-version { color: var(--muted); font-weight: 400; letter-spacing: 0.04em; }
 
+/* Section jump links. The bar is 72 px tall and only has room for three
+ * labels once the viewport is wide enough for the hero's two columns. */
+.topbar-nav { display: none; gap: 30px; }
+@media (min-width: 900px) { .topbar-nav { display: flex; } }
+.topbar-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 160ms linear;
+}
+.topbar-nav a:hover,
+.topbar-nav a:focus-visible { color: var(--text); }
+
+/* Ids sit on each section head, not the section box, so a jump lands on the
+ * eyebrow instead of the 140–150 px of padding above it. 72 px bar + 24 px. */
+#gestures,
+#install,
+#questions { scroll-margin-top: 96px; }
+
 /* ---------- Shared type ---------- */
 
 .section-index {
@@ -842,6 +864,65 @@ html:not(.js) .capture-screen { transform: none; }
 }
 .step p { margin: 0; max-width: 44ch; color: var(--text-2); font-size: 15px; line-height: 1.65; }
 
+.scan-shell { margin-top: 40px; }
+.scan {
+  width: fit-content;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.012);
+}
+.scan summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  list-style: none;
+  transition: color 160ms linear;
+}
+.scan summary::-webkit-details-marker { display: none; }
+.scan summary::after {
+  content: "+";
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+}
+.scan[open] summary::after { content: "−"; }
+.scan summary:hover,
+.scan summary:focus-visible { color: var(--text); }
+.scan-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 340px);
+  align-items: center;
+  gap: 24px;
+  padding: 4px 16px 20px;
+}
+.scan-body p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.scan-code {
+  width: fit-content;
+  padding: 14px;
+  border-radius: 8px;
+  background: #fff;
+  line-height: 0;
+}
+.scan-code img { display: block; width: 150px; height: 150px; max-width: none; }
+
+/* Below this the QR and its sentence cannot share a row without squashing
+ * the code, which breaks the scan. */
+@media (max-width: 560px) {
+  .scan-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+
 .install-note {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
@@ -1085,6 +1166,40 @@ html:not(.js) .capture-screen { transform: none; }
   overflow-wrap: anywhere;
 }
 .fact dd a { color: var(--ice); text-decoration-color: rgba(125, 211, 252, 0.4); text-underline-offset: 3px; }
+
+.hash-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.copy {
+  display: none;
+  flex: none;
+  min-width: 72px;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 160ms linear, color 160ms linear;
+}
+.js .copy { display: inline-flex; }
+.copy:hover,
+.copy:focus-visible { border-color: var(--accent); color: var(--accent); }
+.copy[data-copied="true"] { border-color: var(--accent); color: var(--accent); }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
 .doc h2 {
   margin: 72px 0 14px;

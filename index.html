@@ -35,6 +35,11 @@
     </svg>
     <span>MangaFire</span>
   </a>
+  <nav class="topbar-nav" aria-label="Sections">
+    <a href="#gestures">Gestures</a>
+    <a href="#install">Install</a>
+    <a href="#questions">Questions</a>
+  </nav>
   <a class="topbar-cta" href="mangafire-1.4.3.apk" download="mangafire.apk">
     Download <span class="topbar-version">1.4.3</span>
   </a>
@@ -153,8 +158,8 @@
   </section>
 
   <!-- 03 · Gestures -->
-  <section class="gestures shell" id="gestures" aria-labelledby="gestures-title">
-    <div class="section-head reveal">
+  <section class="gestures shell" aria-labelledby="gestures-title">
+    <div class="section-head reveal" id="gestures">
       <p class="section-index">03 / Gestures</p>
       <h2 id="gestures-title">Two gestures. Neither in a menu.</h2>
       <p>Both clips are screen recordings from the 1.4.3 build: the touches are the system's own tap markers, and the pages are the real site.</p>
@@ -214,9 +219,9 @@
   </section>
 
   <!-- 04 · Install -->
-  <section class="install" id="install" aria-labelledby="install-title">
+  <section class="install" aria-labelledby="install-title">
     <div class="shell install-grid">
-      <div class="install-head">
+      <div class="install-head" id="install">
         <p class="section-index reveal">04 / Install</p>
         <h2 id="install-title" class="reveal">Three taps. <br>No tricks.</h2>
         <p class="section-lede reveal">Play Protect scanned the 1.4.2 build clean; 1.4.3 is the same package and signer. Android still asks you to allow installs from your browser — the normal side-load step, not a threat.</p>
@@ -248,6 +253,19 @@
       </ol>
     </div>
 
+    <div class="shell scan-shell reveal">
+      <details class="scan">
+        <summary>Or scan with your phone</summary>
+        <div class="scan-body">
+          <div class="scan-code">
+            <img src="install-qr.svg" width="180" height="180"
+              alt="QR code that opens https://mangafire-unofficial.github.io/#install">
+          </div>
+          <p>Point your camera at the code. It opens this page at the three steps above, so the button always points at the current build — no version number to remember.</p>
+        </div>
+      </details>
+    </div>
+
     <div class="shell install-note reveal">
       <div class="note-mark" aria-hidden="true">✓</div>
       <div>
@@ -277,7 +295,7 @@
 
   <!-- 06 · Questions -->
   <section class="faq shell" aria-labelledby="faq-title">
-    <div class="section-head reveal">
+    <div class="section-head reveal" id="questions">
       <p class="section-index">06 / Questions</p>
       <h2 id="faq-title">The short answers.</h2>
     </div>

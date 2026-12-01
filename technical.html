@@ -33,10 +33,10 @@
 <main class="doc shell">
   <a class="back" href="./">← MangaFire</a>
   <p class="section-index">Technical details</p>
-  <h1>Check the file<br>before you trust it.</h1>
+  <h1>Check the file <br>before you trust it.</h1>
   <p class="doc-lede">
-    Everything here can be verified on your own machine. The app checks for new
-    versions, but it never downloads or installs a package: it opens the
+    You can check the hash and the signer on your own machine. The app checks
+    for new versions, but it never downloads or installs a package: it opens the
     download page and lets Android’s installer do the rest.
   </p>
 
@@ -66,19 +66,19 @@
   <pre class="code">apksigner verify --print-certs mangafire.apk</pre>
   <p>
     The certificate DN must be <code>CN=Harsha_Jay</code> and its SHA-256
-    digest must match the value above. Every release is signed with the same
-    key, so Android will refuse an update that carries a different one.
+    digest must match the Signer SHA-256 above. Every release is signed with the
+    same key, so Android will refuse an update that carries a different one.
   </p>
 
   <h2>What the app checks</h2>
   <p>
-    On a cold start and on resume, at most once every twenty-four hours, the
-    app fetches the manifest below over HTTPS, with redirects rejected. If its
-    <code>versionCode</code> is higher than the installed build, About names the
-    new version, and the app may show one update sheet — never more than once a
-    day, never while another sheet is open. The sheet carries the version, the
-    release notes and a button that opens this site in your browser. Nothing is
-    downloaded in the background. Nothing is installed by the app.
+    The app fetches the manifest below over HTTPS, with redirects rejected. It
+    does this on a cold start or on resume, at most once every twenty-four
+    hours. If its <code>versionCode</code> is higher than the installed build,
+    About names the new version, and the app may show one update sheet, never
+    while another sheet is open. The sheet carries the version, the release
+    notes and a button that opens this site in your browser. The APK is never
+    downloaded in the background, and the app never installs a package.
   </p>
   <p>
     Android’s own package installer then verifies the signature against the
@@ -95,7 +95,6 @@
     package name, and asks for the same single permission. Android still
     requires you to allow installs from your browser, because the APK does not
     come from the Play Store; that is a permission prompt, not a scan result.
-    If you want independent proof, check the hash above.
   </p>
 </main>
 

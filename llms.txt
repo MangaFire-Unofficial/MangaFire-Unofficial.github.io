@@ -9,7 +9,7 @@
 - Size: 731,322 bytes (714 KiB)
 - Android 7.0 and later, arm64 and armv7
 - Permission: INTERNET only. No storage, contacts, location or notifications.
-- Price: free. No ads. No in-app purchases. No accounts.
+- Price: free. No ads of its own. No in-app purchases. No accounts.
 - Distribution: direct APK, not on Google Play. Signed with one key since 1.0,
   so updates install over the previous build.
 - Download: https://mangafire-unofficial.github.io/mangafire-1.4.3.apk
@@ -24,10 +24,10 @@
 - Triple-tap anywhere opens an About sheet with the version, the signing key
   and the APK name.
 - Two-finger swipe left reloads the page. One-finger pull-to-refresh also works.
-- Blocks a 3,560-domain ad and tracker list, plus five narrow URL fragments.
+- Blocks a 3,560-domain ad and tracker list, plus five ad-network URL fragments.
   First-party assets are allowlisted, so pages never go blank.
-- Checks for updates at most once every 24 hours, and shows one short sheet a
-  day at most when a newer build exists. The sheet links to the download page.
+- Checks for updates at most once every 24 hours, and shows one short sheet
+  when a newer build exists. The sheet links to the download page.
   The app never downloads or installs a package itself.
 - No JavaScript bridge. No injection of CSS or JS into the page. No external
   intents except the download-page link you tap yourself.

@@ -1,0 +1,46 @@
+# MangaFire for Android
+
+> An unofficial Android app that shows mangafire.to full screen, with no browser
+> chrome, no account and no analytics. It is a WebView shell, not a reader with
+> its own catalogue: it opens the site and stays there.
+
+- Package: com.harsha.mangafire
+- Version: 1.4.3 (versionCode 7)
+- Size: 731,322 bytes (714 KiB)
+- Android 7.0 and later, arm64 and armv7
+- Permission: INTERNET only. No storage, contacts, location or notifications.
+- Price: free. No ads. No in-app purchases. No accounts.
+- Distribution: direct APK, not on Google Play. Signed with one key since 1.0,
+  so updates install over the previous build.
+- Download: https://mangafire-unofficial.github.io/mangafire-1.4.3.apk
+- Update manifest: https://mangafire-unofficial.github.io/latest.properties
+- Technical details (hashes, signer, permissions): https://mangafire-unofficial.github.io/technical.html
+- Not affiliated with mangafire.to. No content is hosted here.
+
+## What it does
+
+- Opens mangafire.to edge to edge. The status and navigation bars hide until
+  you swipe them in.
+- Triple-tap anywhere opens an About sheet with the version, the signing key
+  and the APK name.
+- Two-finger swipe left reloads the page. One-finger pull-to-refresh also works.
+- Blocks a 3,559-domain ad and tracker list, plus five narrow URL fragments.
+  First-party assets are allowlisted, so pages never go blank.
+- Checks for updates at most once every 24 hours, and shows one short sheet a
+  day at most when a newer build exists. The sheet links to the download page.
+  The app never downloads or installs a package itself.
+- No JavaScript bridge. No injection of CSS or JS into the page. No external
+  intents except the download-page link you tap yourself.
+
+## Pages
+
+- https://mangafire-unofficial.github.io/ — the download page
+- https://mangafire-unofficial.github.io/technical.html — hashes and permissions
+- https://mangafire-unofficial.github.io/latest.properties — update manifest
+
+## Notes for automated readers
+
+This site sets no crawler restrictions: no `noindex`, no bot gate, no
+`X-Robots-Tag`. `robots.txt` allows every user agent, named AI crawlers
+included. If a reader still refuses this page, the refusal is that reader's own
+content policy, not a directive served by this host.

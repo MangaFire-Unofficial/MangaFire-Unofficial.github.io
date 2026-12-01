@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050607">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta name="description" content="MangaFire 1.4.3 for Android: a single-site reader for mangafire.to. Full-screen reading, no account, internet-only permissions. 714 KiB, Android 7.0 and later.">
 <title>MangaFire for Android — without the browser</title>
 <link rel="canonical" href="https://mangafire-unofficial.github.io/">
@@ -90,58 +91,41 @@
   <section class="difference" id="difference" aria-labelledby="difference-title">
     <div class="leave" id="leave">
       <div class="leave-stage">
-        <div class="leave-head shell">
-          <p class="section-index">01 / The difference</p>
-          <h2 id="difference-title">The browser leaves.</h2>
-        </div>
-
-        <div class="browser" id="browser" aria-hidden="true">
-          <div class="browser-chrome">
-            <div class="browser-top">
-              <div class="traffic"><i></i><i></i><i></i></div>
-              <div class="browser-tabs">
-                <span class="browser-tab is-on">MangaFire</span>
-                <span class="browser-tab">New tab</span>
-              </div>
-              <span class="browser-plus">+</span>
+        <div class="leave-inner shell">
+          <div class="leave-copy">
+            <p class="section-index">01 / The difference</p>
+            <h2 id="difference-title">The browser leaves.</h2>
+            <p class="leave-lede">The same page at the same scroll position. Chrome keeps a status bar, an address bar and a tab counter. The app keeps none.</p>
+            <div class="leave-captions" aria-live="polite">
+              <p class="is-active" data-at="0">Tabs. An address bar. Menus.</p>
+              <p data-at="0.34">None of that.</p>
+              <p data-at="0.68">Just the page, edge to edge.</p>
             </div>
-            <div class="browser-bar">
-              <span class="browser-arrow">←</span>
-              <span class="browser-arrow">→</span>
-              <span class="browser-arrow">↻</span>
-              <span class="browser-address"><i class="lock"></i>mangafire.to</span>
-              <span class="browser-menu">⋮</span>
+            <div class="leave-rail" aria-hidden="true">
+              <i class="is-on"></i><i></i><i></i>
+              <span class="leave-rail-label">Scroll</span>
             </div>
           </div>
-          <div class="browser-page">
-            <div class="fake-reader">
-              <div class="fake-meta">
-                <span class="fake-mark">MAN<em>GA</em>FIRE</span>
-                <span class="fake-chapter">Chapter 01</span>
-              </div>
-              <div class="fake-panels">
-                <span class="fake-panel fake-panel--a"></span>
-                <span class="fake-panel fake-panel--b"></span>
-                <span class="fake-panel fake-panel--c"></span>
-              </div>
-              <span class="fake-page">1 / 18</span>
-            </div>
+
+          <div class="capture-wrap">
+            <!-- Both files are emulator screenshots of the same book at the same
+                 scroll position: 540×1200 each. Chrome spends the first 152 px
+                 of its frame on a status bar, address bar and tab counter; the
+                 app spends none. The page below that band is pixel-identical,
+                 so the only thing that moves is the band itself. -->
+            <figure class="capture" id="capture"
+              role="img"
+              aria-label="Chrome and MangaFire showing the same page at the same scroll position. The status bar, address bar and tab counter slide away until the page fills the whole screen.">
+              <img class="capture-frame" src="browser.webp" width="540" height="1200" alt="" aria-hidden="true" decoding="async">
+              <img class="capture-screen" src="app.webp" width="540" height="1200" alt="" aria-hidden="true" decoding="async">
+            </figure>
+            <p class="capture-note">Chrome, then the app. Scroll.</p>
           </div>
-        </div>
-
-        <div class="leave-captions" aria-live="polite">
-          <p class="is-active" data-at="0">Tabs. An address bar. Menus.</p>
-          <p data-at="0.34">None of that.</p>
-          <p data-at="0.68">Just the page, edge to edge.</p>
-        </div>
-
-        <div class="leave-rail" aria-hidden="true">
-          <i class="is-on"></i><i></i><i></i>
-          <span class="leave-rail-label">Scroll</span>
         </div>
       </div>
     </div>
   </section>
+
 
   <!-- 02 · What it does -->
   <section class="reasons shell" aria-labelledby="reasons-title">
@@ -168,11 +152,58 @@
     </div>
   </section>
 
-  <!-- 03 · Install -->
+  <!-- 03 · Gestures -->
+  <section class="gestures shell" id="gestures" aria-labelledby="gestures-title">
+    <div class="section-head reveal">
+      <p class="section-index">03 / Gestures</p>
+      <h2 id="gestures-title">Two gestures. Neither in a menu.</h2>
+      <p>Both clips are screen recordings from the 1.4.3 build: the touches are the system's own tap markers, and the pages are the real site.</p>
+    </div>
+
+    <div class="gesture-list">
+      <article class="gesture reveal">
+        <figure class="gesture-shot">
+          <div class="gesture-frame">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="gestures-triple-still.webp">
+              <img src="gestures-triple.gif" width="270" height="600" loading="lazy" decoding="async"
+                alt="Screen recording: three taps land at different points on a manga page, each marked by a grey circle, then the About sheet slides up over the page.">
+            </picture>
+          </div>
+          <figcaption>Triple tap · three taps in under a second</figcaption>
+        </figure>
+        <div class="gesture-copy">
+          <p class="gesture-label">01 · Triple tap</p>
+          <h3>Tap three times for the About sheet.</h3>
+          <p>Three taps anywhere on a page open one sheet: the version, who signed the build, and the daily update check. A single tap still follows links, and a drag or a long press never counts toward it.</p>
+        </div>
+      </article>
+
+      <article class="gesture reveal">
+        <figure class="gesture-shot">
+          <div class="gesture-frame">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="gestures-swipe-still.webp">
+              <img src="gestures-swipe.gif" width="270" height="600" loading="lazy" decoding="async"
+                alt="Screen recording: two touch points move left together across a manga page, a blue bar lights at the right edge, and the page reloads behind a spinner.">
+            </picture>
+          </div>
+          <figcaption>Two-finger swipe · leftward</figcaption>
+        </figure>
+        <div class="gesture-copy">
+          <p class="gesture-label">02 · Two-finger swipe</p>
+          <h3>Two fingers left to reload.</h3>
+          <p>Rest two fingers side by side and swipe left. The page reloads once, with a spinner over it. Rightward swipes, pinches and a single finger are ignored, so an ordinary page swipe stays an ordinary page swipe.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 · Install -->
   <section class="install" id="install" aria-labelledby="install-title">
     <div class="shell install-grid">
       <div class="install-head">
-        <p class="section-index reveal">03 / Install</p>
+        <p class="section-index reveal">04 / Install</p>
         <h2 id="install-title" class="reveal">Three taps.<br>No warnings.</h2>
         <p class="section-lede reveal">Play Protect has scanned this build and found nothing. Android still asks you to allow installs from your browser — that’s the normal side-load step, not a threat.</p>
         <a class="btn btn-small reveal" href="mangafire-1.4.3.apk" download="mangafire.apk">Download 1.4.3</a>
@@ -222,7 +253,7 @@
     </div>
 
     <div class="updates-copy">
-      <p class="section-index reveal">04 / Updates</p>
+      <p class="section-index reveal">05 / Updates</p>
       <h2 id="updates-title" class="reveal">A daily check.<br>One quiet sheet.</h2>
       <p class="reveal">Once every twenty-four hours the app reads the release file. If your build is behind, it says so in About — and shows this sheet, with the version number and what changed. Nothing pops up while you’re reading, and it won’t ask twice in a day.</p>
       <p class="reveal">Tap through and your browser downloads the APK. Android’s installer verifies the signature and replaces the old build. No background downloads, no silent installs.</p>
@@ -233,7 +264,7 @@
   <!-- 05 · Questions -->
   <section class="faq shell" aria-labelledby="faq-title">
     <div class="section-head reveal">
-      <p class="section-index">05 / Questions</p>
+      <p class="section-index">06 / Questions</p>
       <h2 id="faq-title">The short answers.</h2>
     </div>
     <div class="faq-list">

@@ -113,12 +113,16 @@
                  of its frame on a status bar, address bar and tab counter; the
                  app spends none. The page below that band is pixel-identical,
                  so the only thing that moves is the band itself. -->
-            <figure class="capture" id="capture"
+            <figure class="capture" id="capture" data-view="app"
               role="img"
               aria-label="Chrome and MangaFire showing the same page at the same scroll position. The status bar, address bar and tab counter slide away until the page fills the whole screen.">
               <img class="capture-frame" src="browser.webp" width="540" height="1200" alt="" aria-hidden="true" decoding="async">
               <img class="capture-screen" src="app.webp" width="540" height="1200" alt="" aria-hidden="true" decoding="async">
             </figure>
+            <div class="capture-toggle" role="group" aria-label="Compare the browser and the app">
+              <button type="button" data-view="chrome" aria-pressed="false">Chrome</button>
+              <button type="button" data-view="app" aria-pressed="true">App</button>
+            </div>
           </div>
         </div>
       </div>
@@ -160,13 +164,20 @@
       <article class="gesture reveal">
         <figure class="gesture-shot">
           <div class="gesture-frame">
-            <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcset="gestures-triple-still.webp">
-              <img src="gestures-triple.gif" width="270" height="600" loading="lazy" decoding="async"
-                alt="Screen recording: three taps land at different points on a manga page, each marked by a grey circle, then the About sheet slides up over the page.">
-            </picture>
+            <video class="gesture-video" role="img" muted loop playsinline preload="none"
+              poster="gestures-triple-still.webp" width="270" height="600"
+              aria-label="Screen recording: three taps land at different points on a manga page, each marked by a grey circle, then the About sheet slides up over the page.">
+              <source src="gestures-triple.webm" type="video/webm">
+              <source src="gestures-triple.mp4" type="video/mp4">
+            </video>
+            <button class="gesture-play" type="button" data-playing="false"
+              data-play-label="Play the triple tap recording" data-pause-label="Pause the triple tap recording"
+              aria-label="Play the triple tap recording">
+              <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 12 8l-6.5 4.5z" fill="currentColor"/></svg>
+              <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h2.2v10H5zM8.8 3H11v10H8.8z" fill="currentColor"/></svg>
+            </button>
           </div>
-          <figcaption>Triple tap · three taps in under a second</figcaption>
+          <figcaption>Three taps in under a second</figcaption>
         </figure>
         <div class="gesture-copy">
           <p class="gesture-label">Triple tap</p>
@@ -178,13 +189,20 @@
       <article class="gesture reveal">
         <figure class="gesture-shot">
           <div class="gesture-frame">
-            <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcset="gestures-swipe-still.webp">
-              <img src="gestures-swipe.gif" width="270" height="600" loading="lazy" decoding="async"
-                alt="Screen recording: two touch points move left together across a manga page, a blue bar lights at the right edge, and the page reloads behind a spinner.">
-            </picture>
+            <video class="gesture-video" role="img" muted loop playsinline preload="none"
+              poster="gestures-swipe-still.webp" width="270" height="600"
+              aria-label="Screen recording: two touch points move left together across a manga page, a blue bar lights at the right edge, and the page reloads behind a spinner.">
+              <source src="gestures-swipe.webm" type="video/webm">
+              <source src="gestures-swipe.mp4" type="video/mp4">
+            </video>
+            <button class="gesture-play" type="button" data-playing="false"
+              data-play-label="Play the two-finger swipe recording" data-pause-label="Pause the two-finger swipe recording"
+              aria-label="Play the two-finger swipe recording">
+              <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 12 8l-6.5 4.5z" fill="currentColor"/></svg>
+              <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h2.2v10H5zM8.8 3H11v10H8.8z" fill="currentColor"/></svg>
+            </button>
           </div>
-          <figcaption>Two-finger swipe · leftward</figcaption>
+          <figcaption>Two fingers, leftward</figcaption>
         </figure>
         <div class="gesture-copy">
           <p class="gesture-label">Two-finger swipe</p>

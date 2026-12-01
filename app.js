@@ -14,8 +14,18 @@
   const captions = leave ? Array.from(leave.querySelectorAll(".leave-captions p")) : [];
   const dots = leave ? Array.from(leave.querySelectorAll(".leave-rail i")) : [];
   const thresholds = [0, 0.34, 0.68];
+  const capture = document.getElementById("capture");
+  const viewButtons = Array.from(document.querySelectorAll(".capture-toggle button"));
+
+  function setPressed(view) {
+    if (capture) capture.dataset.view = view;
+    viewButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.view === view));
+    });
+  }
 
   let ticking = false;
+  let manualY = null;
 
   function paint() {
     ticking = false;
@@ -29,6 +39,17 @@
       bar.style.transform = `scaleX(${p.toFixed(4)})`;
     }
 
+    /* A deliberate toggle wins until the page actually moves. Small thumb
+     * drift right after a tap must not snap the frame back to scrolled state. */
+    if (manualY !== null) {
+      if (Math.abs(y - manualY) < 40) return;
+      manualY = null;
+      if (capture) {
+        capture.style.removeProperty("--p");
+        capture.classList.remove("is-snapping");
+      }
+    }
+
     if (!leave || !stage || reduce) return;
 
     const total = leave.offsetHeight - window.innerHeight;
@@ -36,6 +57,7 @@
       ? Math.min(Math.max(-leave.getBoundingClientRect().top / total, 0), 1)
       : 0;
     stage.style.setProperty("--p", p.toFixed(4));
+    setPressed(p < 0.5 ? "chrome" : "app");
 
     let active = 0;
     for (let i = 0; i < thresholds.length; i += 1) {
@@ -58,6 +80,76 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
   paint();
+
+  /* Chrome / App toggle. Snaps the frame without waiting for scroll precision. */
+  function setView(view) {
+    setPressed(view);
+    if (!leave || !stage || reduce) return;
+    /* Only the figure gets the forced value, so the heading keeps its own
+     * scroll position instead of fading out with the band. */
+    if (capture) {
+      capture.classList.add("is-snapping");
+      capture.style.setProperty("--p", view === "chrome" ? "0" : "1");
+    }
+    const active = view === "chrome" ? 0 : 2;
+    captions.forEach((caption, i) => caption.classList.toggle("is-active", i === active));
+    dots.forEach((dot, i) => dot.classList.toggle("is-on", i === active));
+  }
+
+  viewButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setView(button.dataset.view);
+      manualY = window.scrollY || 0;
+    });
+  });
+
+  if (reduce && viewButtons.length) setView("app");
+
+  /* Gesture recordings: only load and play near the viewport, and honour
+   * reduced motion. A rejected play (data saver, policy) leaves the poster. */
+  const videos = Array.from(document.querySelectorAll(".gesture-video"));
+
+  videos.forEach((video) => {
+    const button = video.parentElement.querySelector(".gesture-play");
+    if (!button) return;
+    const reflect = () => {
+      const playing = !video.paused && !video.ended;
+      button.dataset.playing = String(playing);
+      button.setAttribute(
+        "aria-label",
+        playing ? button.dataset.pauseLabel : button.dataset.playLabel,
+      );
+    };
+    video.addEventListener("play", reflect);
+    video.addEventListener("pause", reflect);
+    button.addEventListener("click", () => {
+      if (video.paused) {
+        const started = video.play();
+        if (started && typeof started.catch === "function") started.catch(reflect);
+      } else {
+        video.pause();
+      }
+    });
+    reflect();
+  });
+
+  if (!reduce && "IntersectionObserver" in window) {
+    const player = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (!entry.isIntersecting) {
+            video.pause();
+            return;
+          }
+          const started = video.play();
+          if (started && typeof started.catch === "function") started.catch(() => {});
+        });
+      },
+      { rootMargin: "300px 0px" },
+    );
+    videos.forEach((video) => player.observe(video));
+  }
 
   /* Section reveals. One observer, unobserved after it fires. */
   const revealables = document.querySelectorAll(".reveal");

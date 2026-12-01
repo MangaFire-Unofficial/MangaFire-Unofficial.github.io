@@ -24,7 +24,7 @@
 - Triple-tap anywhere opens an About sheet with the version, the signing key
   and the APK name.
 - Two-finger swipe left reloads the page. One-finger pull-to-refresh also works.
-- Blocks a 3,559-domain ad and tracker list, plus five narrow URL fragments.
+- Blocks a 3,560-domain ad and tracker list, plus five narrow URL fragments.
   First-party assets are allowlisted, so pages never go blank.
 - Checks for updates at most once every 24 hours, and shows one short sheet a
   day at most when a newer build exists. The sheet links to the download page.

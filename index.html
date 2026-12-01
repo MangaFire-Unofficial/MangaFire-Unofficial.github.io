@@ -8,12 +8,12 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050607">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<meta name="description" content="MangaFire 1.4.3 for Android: a single-site reader for mangafire.to. Full-screen reading, no account, internet-only permissions. 714 KiB, Android 7.0 and later.">
+<meta name="description" content="MangaFire 1.4.3 for Android: a single-site reader for mangafire.to. Full-screen reading, no account, ad and tracker blocking, one permission. 714 KiB, Android 7.0 and later.">
 <title>MangaFire for Android — without the browser</title>
 <link rel="canonical" href="https://mangafire-unofficial.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MangaFire for Android">
-<meta property="og:description" content="A single-site reader for mangafire.to. Full screen, no tabs, no account.">
+<meta property="og:description" content="A single-site reader for mangafire.to. Full screen, no tabs, no account, ads blocked.">
 <meta property="og:url" content="https://mangafire-unofficial.github.io/">
 <meta property="og:image" content="https://mangafire-unofficial.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -80,6 +80,7 @@
       <p>Unofficial. Not affiliated with mangafire.to.</p>
       <div class="hero-facts" aria-label="At a glance">
         <span>Internet only</span>
+        <span>Blocks ads</span>
         <span>No account</span>
         <span>No analytics</span>
       </div>
@@ -95,7 +96,7 @@
           <div class="leave-copy">
             <p class="section-index">01 / The difference</p>
             <h2 id="difference-title">The browser leaves.</h2>
-            <p class="leave-lede">The same page at the same scroll position. Chrome keeps a status bar, an address bar and a tab counter. The app keeps none.</p>
+            <p class="leave-lede">The same page, the same scroll position.</p>
             <div class="leave-captions" aria-live="polite">
               <p class="is-active" data-at="0">Tabs. An address bar. Menus.</p>
               <p data-at="0.34">None of that.</p>
@@ -103,7 +104,6 @@
             </div>
             <div class="leave-rail" aria-hidden="true">
               <i class="is-on"></i><i></i><i></i>
-              <span class="leave-rail-label">Scroll</span>
             </div>
           </div>
 
@@ -119,7 +119,6 @@
               <img class="capture-frame" src="browser.webp" width="540" height="1200" alt="" aria-hidden="true" decoding="async">
               <img class="capture-screen" src="app.webp" width="540" height="1200" alt="" aria-hidden="true" decoding="async">
             </figure>
-            <p class="capture-note">Chrome, then the app. Scroll.</p>
           </div>
         </div>
       </div>
@@ -135,19 +134,16 @@
     </div>
     <div class="reason-list">
       <article class="reason reveal" style="--i:0">
-        <span class="reason-index">01</span>
         <h3>Full screen, actually full screen.</h3>
         <p>The system bars hide until you swipe. No address bar, no tabs, no browser menus. The page gets the whole display, edge to edge.</p>
       </article>
       <article class="reason reveal" style="--i:1">
-        <span class="reason-index">02</span>
         <h3>A reader, not a feed.</h3>
         <p>One site, one job. No recommendations, no account, no notifications, no “continue reading” carousel. It opens to mangafire.to and stays there.</p>
       </article>
       <article class="reason reveal" style="--i:2">
-        <span class="reason-index">03</span>
-        <h3>It tells you when there’s a new version.</h3>
-        <p>Once a day, the app reads a small release file. If there’s a newer build, it shows one short sheet with the version and the changes. One tap opens this page.</p>
+        <h3>714 KiB, internet only, ads blocked.</h3>
+        <p>It asks for one permission. A 3,560-domain list stops third-party ad and tracker requests, and the site’s own files always load, so pages never go blank.</p>
       </article>
     </div>
   </section>
@@ -173,7 +169,7 @@
           <figcaption>Triple tap · three taps in under a second</figcaption>
         </figure>
         <div class="gesture-copy">
-          <p class="gesture-label">01 · Triple tap</p>
+          <p class="gesture-label">Triple tap</p>
           <h3>Tap three times for the About sheet.</h3>
           <p>Three taps anywhere on a page open one sheet: the version, who signed the build, and the daily update check. A single tap still follows links, and a drag or a long press never counts toward it.</p>
         </div>
@@ -191,7 +187,7 @@
           <figcaption>Two-finger swipe · leftward</figcaption>
         </figure>
         <div class="gesture-copy">
-          <p class="gesture-label">02 · Two-finger swipe</p>
+          <p class="gesture-label">Two-finger swipe</p>
           <h3>Two fingers left to reload.</h3>
           <p>Rest two fingers side by side and swipe left. The page reloads once, with a spinner over it. Rightward swipes, pinches and a single finger are ignored, so an ordinary page swipe stays an ordinary page swipe.</p>
         </div>
@@ -204,8 +200,8 @@
     <div class="shell install-grid">
       <div class="install-head">
         <p class="section-index reveal">04 / Install</p>
-        <h2 id="install-title" class="reveal">Three taps.<br>No warnings.</h2>
-        <p class="section-lede reveal">Play Protect has scanned this build and found nothing. Android still asks you to allow installs from your browser — that’s the normal side-load step, not a threat.</p>
+        <h2 id="install-title" class="reveal">Three taps. <br>No tricks.</h2>
+        <p class="section-lede reveal">Play Protect scanned the 1.4.2 build clean; 1.4.3 is the same package and signer. Android still asks you to allow installs from your browser — the normal side-load step, not a threat.</p>
         <a class="btn btn-small reveal" href="mangafire-1.4.3.apk" download="mangafire.apk">Download 1.4.3</a>
       </div>
 
@@ -237,7 +233,7 @@
     <div class="shell install-note reveal">
       <div class="note-mark" aria-hidden="true">✓</div>
       <div>
-        <h3>Play Protect: no threats found</h3>
+        <h3>Play Protect: clean on the 1.4.2 build</h3>
         <p>Google’s scanner returned a clean result for the 1.4.2 build on a real device. 1.4.3 is signed with the same key and asks for <strong>internet only</strong> — no files, contacts, location or notifications — and it cannot install packages. If your phone asks you to allow installs from your browser, that’s Android’s standard side-load permission, not a finding. The hash and signer are on the <a href="technical.html">technical page</a> if you want to check the file yourself.</p>
       </div>
     </div>
@@ -254,8 +250,8 @@
 
     <div class="updates-copy">
       <p class="section-index reveal">05 / Updates</p>
-      <h2 id="updates-title" class="reveal">A daily check.<br>One quiet sheet.</h2>
-      <p class="reveal">Once every twenty-four hours the app reads the release file. If your build is behind, it says so in About — and shows this sheet, with the version number and what changed. Nothing pops up while you’re reading, and it won’t ask twice in a day.</p>
+      <h2 id="updates-title" class="reveal">A daily check. <br>One quiet sheet.</h2>
+      <p class="reveal">Once every twenty-four hours the app reads the release file. If your build is behind, About says so — triple-tap anywhere to open it — and shows this sheet, with the version number and what changed. Nothing pops up while you’re reading, and it won’t ask twice in a day.</p>
       <p class="reveal">Tap through and your browser downloads the APK. Android’s installer verifies the signature and replaces the old build. No background downloads, no silent installs.</p>
       <a class="quiet reveal" href="technical.html">How the check works →</a>
     </div>
@@ -286,7 +282,7 @@
       </details>
       <details class="faq-item reveal" style="--i:4">
         <summary><span>Is it on the Play Store?</span><i aria-hidden="true"></i></summary>
-        <div class="faq-body"><p>No. It’s an unofficial client, distributed as a direct APK. Play Protect has scanned it and found no threats, but it isn’t a Play Store listing.</p></div>
+        <div class="faq-body"><p>No. It’s an unofficial client, distributed as a direct APK. Play Protect scanned the 1.4.2 build clean; 1.4.3 keeps the same package and signer, but it isn’t a Play Store listing.</p></div>
       </details>
       <details class="faq-item reveal" style="--i:5">
         <summary><span>How often does it check?</span><i aria-hidden="true"></i></summary>

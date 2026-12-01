@@ -603,14 +603,6 @@ h2 {
   transform: translateY(calc((1 - var(--p)) * var(--band)));
 }
 
-.capture-note {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .leave-rail {
   display: flex;
   align-items: center;
@@ -626,14 +618,6 @@ h2 {
   transition: background-color 240ms linear, transform 240ms linear;
 }
 .leave-rail i.is-on { background: var(--accent); transform: scale(1.5); }
-.leave-rail-label {
-  margin-left: 4px;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
 
 @media (max-width: 860px) {
   .leave-inner {
@@ -646,7 +630,6 @@ h2 {
   .leave-lede { margin-top: 14px; font-size: 0.95rem; max-width: 52ch; }
   .leave-captions { margin-top: 12px; height: 3.2em; max-width: none; }
   .capture { --h: min(40svh, 380px); }
-  .capture-note { display: none; }
   .leave-rail { display: none; }
 }
 
@@ -667,18 +650,11 @@ html:not(.js) .capture-screen { transform: none; }
 .reason-list { margin-top: 64px; border-top: 1px solid var(--line); }
 .reason {
   display: grid;
-  grid-template-columns: 64px minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 32px 48px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px 64px;
   align-items: start;
   padding: 46px 0;
   border-bottom: 1px solid var(--line);
-}
-.reason-index {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  padding-top: 5px;
 }
 .reason h3 {
   margin: 0;
@@ -1118,7 +1094,7 @@ html:not(.js) .capture-screen { transform: none; }
 @media (max-width: 1040px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr); gap: 32px; }
   .hero-art { min-height: 420px; }
-  .reason { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr); gap: 24px 32px; }
+  .reason { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; }
   .install-grid { gap: 48px; }
   .updates { gap: 48px; }
 }
@@ -1160,7 +1136,6 @@ html:not(.js) .capture-screen { transform: none; }
   }
   .gesture-shot { width: 100%; }
   .reason { grid-template-columns: 1fr; gap: 10px; padding: 34px 0; }
-  .reason-index { padding-top: 0; }
   .reason h3 { max-width: 24ch; }
   .reason p { max-width: 60ch; }
 

@@ -1,4 +1,4 @@
-/* MangaFire — “Full Bleed”
+/* MangaFire: “Full Bleed”
  * One accent, one flame, one idea: the chrome leaves and the page stays.
  * No libraries. No scroll hijacking. Everything degrades to readable HTML.
  */
@@ -214,7 +214,7 @@ button, summary { font: inherit; }
 .topbar-nav a:focus-visible { color: var(--text); }
 
 /* Ids sit on each section head, not the section box, so a jump lands on the
- * eyebrow instead of the 140–150 px of padding above it. 72 px bar + 24 px. */
+ * eyebrow instead of the 140 to 150 px of padding above it. 72 px bar + 24 px. */
 #gestures,
 #install,
 #questions { scroll-margin-top: 96px; }

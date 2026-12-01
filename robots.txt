@@ -1,4 +1,4 @@
-# MangaFire for Android — an unofficial, single-site Android reader.
+# MangaFire for Android: an unofficial, single-site Android reader.
 # Everything here is public and may be read, indexed and summarised.
 
 User-agent: *

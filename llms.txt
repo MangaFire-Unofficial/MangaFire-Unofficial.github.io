@@ -34,9 +34,9 @@
 
 ## Pages
 
-- https://mangafire-unofficial.github.io/ — the download page
-- https://mangafire-unofficial.github.io/technical.html — hashes and permissions
-- https://mangafire-unofficial.github.io/latest.properties — update manifest
+- Download page: https://mangafire-unofficial.github.io/
+- Hashes and permissions: https://mangafire-unofficial.github.io/technical.html
+- Update manifest: https://mangafire-unofficial.github.io/latest.properties
 
 ## Notes for automated readers
 

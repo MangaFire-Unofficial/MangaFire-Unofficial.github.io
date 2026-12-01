@@ -1,4 +1,4 @@
-/* MangaFire — motion that stays out of the way.
+/* MangaFire: motion that stays out of the way.
  * No libraries, no scroll hijacking. Everything here is additive: without
  * JavaScript the page is still complete and readable.
  */
